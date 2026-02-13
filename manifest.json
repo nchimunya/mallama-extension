@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Ollama Local Chat",
+  "version": "1.0",
+  "description": "A Chrome extension to chat with your local Ollama instance.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:11434/*",
+    "http://127.0.0.1:7860/*",
+    "http://127.0.0.1:8188/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chat with Ollama"
+  }
+}
