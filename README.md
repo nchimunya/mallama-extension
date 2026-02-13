@@ -7,7 +7,7 @@ A simple Chrome extension to chat with your local Ollama instance.
 - **Model Selection**: Automatically fetches available models from Ollama.
 - **Chat Interface**: Simple chat UI similar to ChatGPT.
 - **Context Awareness**: Maintains conversation history within the current session.
-- **Image Generation**: Create images locally using Stable Diffusion (`/img <prompt>`).
+- **Image Generation**: Create images locally using ComfyUI (`/img <prompt>`).
 
 ## Prerequisites
 ### 1. Ollama (for Chat)
