@@ -1,19 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "Ollama Local Chat",
+  "name": "Ollama & BYOK Local Chat",
   "version": "1.0",
-  "description": "A Chrome extension to chat with your local Ollama instance.",
+  "description": "Chat with local Ollama (localhost:11434) or any BYOK OpenAI-compatible endpoint (default localhost:8888/v1) with automatic fallback when Ollama is offline. 
+  Features: custom Base URL & Bearer API key (⚙), persistent chat history (Clear Chat 🗑), streaming responses, and local image generation via /img <prompt> with ComfyUI (127.0.0.1:8188). 
+  
+  Setup: 1) Start Ollama (`ollama serve`, pull a model, set OLLAMA_ORIGINS=\"*\" if needed) or configure your BYOK Base URL/API key in Settings (⚙); 
+  2) Optionally run ComfyUI on port 8188 (`--listen --enable-cors-header` if CORS 403 occurs).",
   "permissions": [
     "storage"
   ],
   "host_permissions": [
     "http://localhost:11434/*",
+    "http://localhost:8888/*",
+    "http://127.0.0.1:8888/*",
     "http://127.0.0.1:7860/*",
     "http://127.0.0.1:8188/*",
     "<all_urls>"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Chat with Ollama"
+    "default_title": "Chat with Ollama & BYOK"
   }
 }

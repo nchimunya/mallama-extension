@@ -3,28 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ollama Local Chat</title>
+    <title>Local AI Chat</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <span style="font-weight: bold;">Ollama Chat</span>
+        <span style="font-weight: bold;">Local Chat</span>
         <div id="status-container">
             <span id="connection-status" class="offline">Checking...</span>
+            <select id="provider-select" aria-label="Provider">
+                <option value="ollama">Ollama (11434)</option>
+                <option value="unsloth">Unsloth (8888)</option>
+            </select>
             <select id="model-select" disabled>
                 <option value="" disabled selected>Select Model</option>
             </select>
+            <button id="clear-chat-btn" type="button" title="Clear Chat" aria-label="Clear Chat">&#128465;</button>
+            <button id="settings-btn" type="button" title="Provider Settings" aria-label="Provider Settings">&#9881;</button>
         </div>
     </header>
+    <section id="settings-panel" class="hidden">
+        <div class="settings-row">
+            <label for="base-url-input">Base URL (<span id="settings-provider-name">Ollama</span>)</label>
+            <input type="url" id="base-url-input" placeholder="http://localhost:11434" autocomplete="off">
+        </div>
+        <div class="settings-row">
+            <label for="api-key-input">API Key</label>
+            <input type="password" id="api-key-input" placeholder="Optional (Bearer token)" autocomplete="off">
+        </div>
+        <div class="settings-actions">
+            <button id="reset-settings-btn" type="button" class="secondary-btn">Reset</button>
+            <button id="save-settings-btn" type="button">Save &amp; Connect</button>
+        </div>
+    </section>
     <main id="chat-history">
         <!-- Messages will appear here -->
         <div id="welcome-message" class="message bot-message">
-            Hello! Make sure Ollama is running (`ollama serve`) and select a model to start chatting.
+            Hello! Select <strong>Ollama</strong> (port 11434) or <strong>Unsloth</strong> (port 8888) and choose a model to chat. Use <strong>&#9881;</strong> to set a custom Base URL or API key, or type <code>/img &lt;prompt&gt;</code> to generate images with ComfyUI (127.0.0.1:8188).
         </div>
     </main>
     <footer>
-        <input type="text" id="user-input" placeholder="Type a message..." disabled autocomplete="off">
-        <button id="send-btn" disabled>Send</button>
+        <input type="text" id="user-input" placeholder="Type a message or /img <prompt>..." autocomplete="off">
+        <button id="send-btn">Send</button>
     </footer>
     <script src="popup.js"></script>
 </body>

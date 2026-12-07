@@ -1,37 +1,62 @@
-# Ollama Local Chat Extension
+# Ollama & BYOK Local Chat Extension
 
-A simple Chrome extension to chat with your local Ollama instance.
+A lightweight Chrome extension for chatting with a local **Ollama** instance or any **BYOK** (Bring Your Own Key) OpenAI-compatible API endpoint—with persistent chat history and optional local image generation via ComfyUI.
+
+---
 
 ## Features
-- **Online Status Check**: Verifies if `localhost:11434` is accessible.
-- **Model Selection**: Automatically fetches available models from Ollama.
-- **Chat Interface**: Simple chat UI similar to ChatGPT.
-- **Context Awareness**: Maintains conversation history within the current session.
-- **Image Generation**: Create images locally using ComfyUI (`/img <prompt>`).
+
+- **Provider Switcher**: Switch seamlessly between **Ollama** (`http://localhost:11434`) and **BYOK** OpenAI-compatible endpoints (defaults to `http://localhost:8888/v1`), with automatic fallback to BYOK if Ollama is offline.
+- **Custom Configuration (BYOK)**: Click the gear icon (`⚙`) in the header to set a custom **Base URL** and optional **API Key** (sent as `Authorization: Bearer <key>`) per provider, so anyone with a Base URL and API key can use the extension.
+- **Online Status & Model Discovery**: Checks provider availability and populates models automatically from `/api/tags` (Ollama) or `/v1/models` (BYOK).
+- **Streaming Chat & Persistent History**: Streams responses in real time and saves your conversation across popup reopens (click `🗑` in the header to clear the chat).
+- **Local Image Generation**: Generate images directly in chat with `/img <prompt>` using a local ComfyUI server.
+
+---
 
 ## Prerequisites
-### 1. Ollama (for Chat)
-1.  **Install Ollama**: Download from [ollama.com](https://ollama.com).
-2.  **Pull connection**: Ensure Ollama is running (`ollama serve`).
-3.  **CORS Configuration**: By default, Chrome extensions might not need special configuration, but if you encounter connection issues, ensure Ollama allows origins.
-    - Set environment variable: `OLLAMA_ORIGINS="*"`
-    - Restart Ollama.
 
-### 2. ComfyUI (for Images - Optional)
-To generate images, you need a local ComfyUI installation.
-1.  **Install ComfyUI**: Follow [instructions](https://github.com/comfyanonymous/ComfyUI).
-2.  **Run it**: Default port is 8188. Ensure it is accessible at `http://127.0.0.1:8188`.
-    - No special CORS flags typically needed for `localhost`, but if issues arise, run with `--listen`.
+| Component | Default Endpoint | Purpose |
+| :--- | :--- | :--- |
+| **Ollama** | `http://localhost:11434` | Local LLM chat |
+| **BYOK (OpenAI-compatible)** | `http://localhost:8888/v1` | Any local or remote OpenAI-compatible API |
+| **ComfyUI** *(optional)* | `http://127.0.0.1:8188` | Local image generation via `/img <prompt>` |
+
+### 1. Ollama (Port 11434)
+1. Download and install Ollama from [ollama.com](https://ollama.com).
+2. Start the server and pull at least one model:
+   ```bash
+   ollama serve
+   ollama pull gemma4
+   ```
+3. *(If you encounter connection or CORS errors)* Set `OLLAMA_ORIGINS="*"` in your environment variables and restart Ollama.
+
+### 2. BYOK / OpenAI-Compatible Endpoint (Default Port 8888)
+1. Run or point to any OpenAI-compatible API (local or remote) that exposes `/v1/models` and `/v1/chat/completions`.
+2. Open Settings (`⚙`) in the extension header to customize the **Base URL** (defaults to `http://localhost:8888/v1`) and optional **API Key**.
+
+### 3. ComfyUI *(Optional — Image Generation)*
+1. Install [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and ensure at least one checkpoint model is available.
+2. Start ComfyUI on `http://127.0.0.1:8188`.
+3. *(If you get a `403` CORS error)* Launch ComfyUI with:
+   ```bash
+   python main.py --listen --enable-cors-header
+   ```
+
+---
 
 ## Installation
 
-## Installation
-1.  Open Chrome and navigate to `chrome://extensions/`.
-2.  Enable **Developer mode** (top right toggle).
-3.  Click **Load unpacked**.
-4.  Select this folder (`Ollama-Extension`).
-5.  Pin the extension to your toolbar and click the icon to start chatting!
+1. Open Chrome and navigate to `chrome://extensions/`.
+2. Enable **Developer mode** (toggle in the top-right corner).
+3. Click **Load unpacked** and select this folder (`Ollama-Extension`).
+4. Pin the extension to your toolbar and click its icon to open the chat popup.
 
-## Setup
-- Ensure you have at least one model pulled (e.g., `ollama pull llama3`).
-- Open the extension popup. It should say "Online" and let you pick a model.
+---
+
+## Usage
+
+- **Start Chatting**: When opened, the extension checks Ollama (`11434`) first and automatically falls back to BYOK (`8888`) if Ollama is offline. Select a model and send a message.
+- **Configure BYOK**: Click `⚙` to enter a custom Base URL and optional Bearer API key, then click **Save & Connect** (or **Reset** to restore defaults).
+- **Clear History**: Click `🗑` in the header to clear the saved conversation and start fresh.
+- **Generate Images**: Type `/img <your prompt>` (for example, `/img a cyberpunk city at sunset`). This works independently of Ollama/BYOK—even if both chat providers are offline. The extension selects the first available ComfyUI checkpoint, runs a 512×512 20-step workflow on `http://127.0.0.1:8188`, and displays the result in chat with a **Download Image** button.

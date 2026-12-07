@@ -17,13 +17,22 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
-#status {
+#status-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#connection-status {
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .online {
@@ -119,8 +128,73 @@ select {
   color: #dee2e6;
   border: 1px solid #373a40;
   border-radius: 4px;
-  margin-right: 10px;
   font-size: 12px;
+  max-width: 96px;
+}
+
+#clear-chat-btn,
+#settings-btn {
+  padding: 4px 7px;
+  background-color: #373a40;
+  font-size: 13px;
+  line-height: 1;
+}
+
+#clear-chat-btn:hover,
+#settings-btn:hover {
+  background-color: #495057;
+}
+
+#settings-panel {
+  padding: 10px;
+  background-color: #25262b;
+  border-bottom: 1px solid #373a40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#settings-panel.hidden {
+  display: none;
+}
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-row label {
+  font-size: 11px;
+  color: #adb5bd;
+}
+
+.settings-row input {
+  padding: 6px 8px;
+  background-color: #1a1b1e;
+  border: 1px solid #373a40;
+  border-radius: 4px;
+  color: #dee2e6;
+  font-size: 12px;
+  outline: none;
+}
+
+.settings-row input:focus {
+  border-color: #228be6;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.secondary-btn {
+  background-color: #495057;
+}
+
+.secondary-btn:hover {
+  background-color: #5c636a;
 }
 
 .chat-image {
@@ -128,4 +202,20 @@ select {
   border-radius: 8px;
   margin-top: 8px;
   border: 1px solid #373a40;
+  display: block;
+}
+
+.download-image-btn {
+  margin-top: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  background-color: #228be6;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.download-image-btn:hover {
+  background-color: #1c7ed6;
 }}
