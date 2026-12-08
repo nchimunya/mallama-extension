@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/mallama.jpg" alt="Mallama logo" width="200">
+</p>
+
 # Ollama & BYOK Local Chat Extension
 
 A lightweight Chrome extension for chatting with a local **Ollama** instance or any **BYOK** (Bring Your Own Key) OpenAI-compatible API endpoint—with persistent chat history and optional local image generation via ComfyUI.
